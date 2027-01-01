@@ -1,0 +1,30 @@
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 760px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow: auto;
+  }
+
+  .site-layout {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .main-content {
+    height: auto;
+    overflow: visible;
+    padding: 28px 22px;
+  }
+}

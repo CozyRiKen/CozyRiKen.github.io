@@ -1,0 +1,99 @@
+
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PostCard from "../../../components/PostCard.astro";
+import { getCollection } from "astro:content";
+import { CATEGORIES } from "../../../config/categories";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getCollection("posts");
+
+  return CATEGORIES.flatMap((category) => {
+    const categoryPosts = posts
+      .filter(
+        (post) =>
+          post.id.split("/")[0].toLowerCase() === category.slug
+      )
+      .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+    return paginate(categoryPosts, {
+      params: { category: category.slug },
+      props: { category },
+      pageSize: 10,
+    });
+  });
+}) satisfies GetStaticPaths;
+
+const { category, page } = Astro.props;
+
+const getPageUrl = (number: number) =>
+  number === 1
+    ? `/categories/${category.slug}/`
+    : `/categories/${category.slug}/${number}/`;
+
+const pageNumbers = Array.from(
+  { length: page.lastPage },
+  (_, index) => index + 1
+);
+---
+
+<BaseLayout title={category.name}>
+  <section class="category-page">
+    <div class="breadcrumb">
+      HOME / CATEGORIES / {category.name.toUpperCase()}
+    </div>
+
+    <header class="page-header">
+      <h1>{category.name}</h1>
+      <p>{category.description}</p>
+    </header>
+
+    <div class="post-list">
+      {page.data.length > 0 ? (
+        page.data.map((post) => (
+          <PostCard post={post} variant="category" />
+        ))
+      ) : (
+        <p class="empty-message">아직 등록된 게시글이 없습니다.</p>
+      )}
+    </div>
+
+    {page.lastPage > 1 && (
+      <nav class="pagination" aria-label="Category pagination">
+        {page.url.prev && (
+          <a class="page-arrow" href={page.url.prev}>
+            Previous
+          </a>
+        )}
+
+        <div class="page-numbers">
+          {pageNumbers.map((number) => (
+            <a
+              class:list={[
+                "page-number",
+                { active: page.currentPage === number },
+              ]}
+              href={getPageUrl(number)}
+              aria-current={page.currentPage === number ? "page" : undefined}
+            >
+              {String(number).padStart(2, "0")}
+            </a>
+          ))}
+        </div>
+
+        {page.url.next && (
+          <a class="page-arrow" href={page.url.next}>
+            Next
+          </a>
+        )}
+      </nav>
+    )}
+
+    <footer class="page-footer">
+      <span>
+        {String(page.currentPage).padStart(2, "0")} — {String(page.lastPage).padStart(2, "0")}
+      </span>
+    </footer>
+  </section>
+</BaseLayout>

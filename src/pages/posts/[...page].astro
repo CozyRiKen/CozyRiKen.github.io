@@ -1,0 +1,82 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+import { getCollection } from "astro:content";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const sortedPosts = (await getCollection("posts")).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime()
+  );
+
+  return paginate(sortedPosts, {
+    pageSize: 10,
+  });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const sortedPosts = page.data;
+
+const getPageUrl = (number: number) =>
+  number === 1 ? "/posts/" : `/posts/${number}/`;
+
+const pageNumbers = Array.from(
+  { length: page.lastPage },
+  (_, index) => index + 1
+);
+---
+
+<BaseLayout title="Posts">
+  <div class="posts-page">
+    <section class="posts-section">
+      <div class="section-heading">
+        <h2>ALL TRACES</h2>
+        <span>{page.total} TRACES</span>
+      </div>
+
+      <div class="post-list">
+        {sortedPosts.map((post) => (
+          <PostCard post={post} variant="posts" />
+        ))}
+      </div>
+    </section>
+
+    {page.lastPage > 1 && (
+      <nav class="pagination" aria-label="Posts pagination">
+        {page.url.prev && (
+          <a class="page-arrow" href={page.url.prev}>
+            Previous
+          </a>
+        )}
+
+        <div class="page-numbers">
+          {pageNumbers.map((number) => (
+            <a
+              class:list={[
+                "page-number",
+                { active: page.currentPage === number },
+              ]}
+              href={getPageUrl(number)}
+              aria-current={page.currentPage === number ? "page" : undefined}
+            >
+              {String(number).padStart(2, "0")}
+            </a>
+          ))}
+        </div>
+
+        {page.url.next && (
+          <a class="page-arrow" href={page.url.next}>
+            Next
+          </a>
+        )}
+      </nav>
+    )}
+
+    <footer class="page-footer">
+      <span>
+        {String(page.currentPage).padStart(2, "0")} — {String(page.lastPage).padStart(2, "0")}
+      </span>
+    </footer>
+  </div>
+</BaseLayout>

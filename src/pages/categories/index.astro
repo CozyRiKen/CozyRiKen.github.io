@@ -1,0 +1,28 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CATEGORIES } from "../../config/categories";
+---
+
+<BaseLayout title="Categories">
+  <section class="categories-page">
+    <div class="breadcrumb">HOME / CATEGORIES</div>
+
+    <header class="page-header">
+      <h1>Categories</h1>
+      <p>주제별로 정리한 게시글을 확인할 수 있습니다.</p>
+    </header>
+
+    <div class="category-list">
+      {CATEGORIES.map((category) => (
+        <a
+          class="category-card"
+          href={`/categories/${category.slug}/`}
+        >
+          <h2>{category.name}</h2>
+          <p>{category.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

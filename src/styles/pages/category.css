@@ -1,0 +1,18 @@
+/* ========================================
+   Category Detail Page
+======================================== */
+
+.category-page {
+  width: 100%;
+}
+
+.category-page .post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.category-page .empty-message {
+  color: var(--color-muted);
+  font-size: var(--font-size-14);
+}

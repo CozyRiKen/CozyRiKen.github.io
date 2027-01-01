@@ -1,0 +1,9 @@
+/* ========================================
+   Page Effects
+======================================== */
+
+.section-heading h2,
+.page-header h1,
+.post-header h1 {
+  text-shadow: 0 0 24px rgba(53, 214, 232, .35);
+}

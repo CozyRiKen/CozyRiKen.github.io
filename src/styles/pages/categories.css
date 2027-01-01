@@ -1,0 +1,40 @@
+/* ========================================
+   Categories Page
+======================================== */
+
+.categories-page {
+  width: 100%;
+}
+
+.categories-page .category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.categories-page .category-card {
+  display: block;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.categories-page .category-card:hover {
+  border-color: var(--color-highlight);
+}
+
+.categories-page .category-card h2 {
+  margin: 0 0 10px;
+  color: var(--color-title);
+  font-size: var(--font-size-19);
+}
+
+.categories-page .category-card p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-14);
+  line-height: 1.7;
+}

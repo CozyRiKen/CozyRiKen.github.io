@@ -1,0 +1,55 @@
+
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+  variant?: "home" | "posts" | "category";
+}
+
+const { post, variant = "posts" } = Astro.props;
+
+const postSlug = post.id.split("/").pop();
+const postCategory = post.id.split("/")[0];
+
+const formattedDate = post.data.date
+  .toISOString()
+  .slice(0, 10)
+  .replaceAll("-", ".");
+---
+
+{variant === "category" ? (
+  <article class="post-card category-card">
+    <div class="post-meta">
+      <span>{formattedDate}</span>
+    </div>
+
+    <h2>
+      <a href={`/posts/${postSlug}/`}>
+        {post.data.title}
+      </a>
+    </h2>
+
+    <p>{post.data.description}</p>
+  </article>
+) : (
+  <article class:list={["post-card", `${variant}-card`]}>
+    <div class="post-meta">
+      <span>{formattedDate}</span>
+    </div>
+
+    <h3>
+      <a href={`/posts/${postSlug}/`}>
+        {post.data.title}
+      </a>
+    </h3>
+
+    <p class="post-description">
+      {post.data.description}
+    </p>
+
+    <div class="post-category">
+      {postCategory}
+    </div>
+  </article>
+)}

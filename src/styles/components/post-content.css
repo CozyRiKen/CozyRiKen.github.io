@@ -1,0 +1,275 @@
+
+/* ========================================
+   Post Content Typography
+======================================== */
+
+/* Headings */
+
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-inner);
+  color: var(--color-title);
+  line-height: 1.5;
+}
+
+.post-content h1 {
+  margin: 40px 0 20px;
+  font-size: var(--font-size-28);
+}
+
+.post-content h2 {
+  margin: 36px 0 16px;
+  font-size: var(--font-size-22);
+}
+
+.post-content h3 {
+  margin: 28px 0 12px;
+  font-size: var(--font-size-18);
+}
+
+.post-content h4 {
+  margin: 24px 0 10px;
+  font-size: var(--font-size-16);
+}
+
+
+/* Paragraphs */
+
+.post-content p {
+  margin: 0 0 20px;
+}
+
+
+/* Links */
+
+.post-content a {
+  color: var(--color-title);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-content a:hover {
+  color: var(--color-highlight);
+}
+
+
+/* Strong Text */
+
+.post-content strong {
+  color: var(--color-highlight);
+  font-weight: 400;
+}
+
+
+/* Emphasis */
+
+.post-content em {
+  color: var(--color-warn);
+  font-style: normal;
+}
+
+
+/* Deleted Text */
+
+.post-content del {
+  color: var(--color-warn-dim);
+  text-decoration: none;
+}
+
+
+/* Lists */
+
+.post-content ul,
+.post-content ol {
+  margin: 0 0 24px;
+  padding-left: 24px;
+}
+
+.post-content li {
+  margin-bottom: 8px;
+}
+
+
+/* Checklist */
+
+.post-content input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 15px;
+  height: 15px;
+  margin: 0 8px 0 0;
+
+  display: inline-grid;
+  place-content: center;
+  vertical-align: 2px;
+
+  background: var(--color-surface-inner);
+  border: 1px solid var(--color-muted);
+  border-radius: 3px;
+
+  cursor: default;
+}
+
+.post-content input[type="checkbox"]::after {
+  content: "";
+  width: 7px;
+  height: 4px;
+
+  border-left: 2px solid var(--color-background);
+  border-bottom: 2px solid var(--color-background);
+
+  transform: rotate(-45deg) scale(0);
+  transform-origin: center;
+}
+
+.post-content input[type="checkbox"]:checked {
+  background: var(--color-title);
+  border-color: var(--color-title);
+}
+
+.post-content input[type="checkbox"]:checked::after {
+  transform: rotate(-45deg) scale(1);
+}
+
+
+/* Blockquotes */
+
+.post-content blockquote {
+  margin: 28px 0;
+  padding: 16px 20px;
+  border-left: 3px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.post-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* Horizontal Rule */
+
+.post-content hr {
+  margin: 36px 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+
+/* Inline Code */
+
+.post-content code {
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--color-surface-inner);
+  color: var(--color-title);
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+}
+
+
+/* Code Block */
+
+.post-content pre {
+  overflow-x: auto;
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-inner);
+  line-height: 1.6;
+}
+
+.post-content pre code {
+  padding: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-13);
+}
+
+
+/* Images */
+
+.post-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 28px auto;
+  border-radius: 6px;
+}
+
+
+/* Tables */
+
+.post-content table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  font-size: var(--font-size-13);
+}
+
+.post-content th,
+.post-content td {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-15);
+  text-align: left;
+}
+
+.post-content th {
+  background: var(--color-surface-inner);
+  color: var(--color-title);
+}
+
+
+/* ========================================
+   Markdown Custom Components
+======================================== */
+
+
+/* Image Figure */
+
+.post-content figure {
+  margin: 28px 0;
+}
+
+.post-content figure img {
+  margin: 0 auto;
+}
+
+.post-content figcaption {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: var(--font-size-13);
+  text-align: center;
+}
+
+
+/* YouTube Embed */
+
+.post-content .youtube-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 28px 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface-inner);
+}
+
+.post-content .youtube-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

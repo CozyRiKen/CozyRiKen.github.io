@@ -1,0 +1,95 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+
+const tocHeadings = headings.filter(
+  (heading) => heading.depth >= 1 && heading.depth <= 3
+);
+---
+
+{tocHeadings.length > 0 && (
+  <aside class="toc" aria-label="Table of Contents">
+    <div class="toc-header">
+      <span class="toc-label">CONTENTS</span>
+    </div>
+
+    <nav class="toc-nav">
+      <ul>
+        {tocHeadings.map((heading, index) => (
+          <li class={`toc-item depth-${heading.depth}`}>
+            <a
+              href={`#${heading.slug}`}
+              class="toc-link"
+              data-toc-link
+              data-target={heading.slug}
+            >
+              <span class="toc-text">{heading.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </aside>
+)}
+
+<script>
+  const mainContent = document.querySelector(".main-content");
+
+  const tocLinks = document.querySelectorAll<HTMLAnchorElement>(
+    "[data-toc-link]"
+  );
+
+  const headings = Array.from(tocLinks)
+    .map((link) => {
+      const id = link.dataset.target;
+      return id ? document.getElementById(id) : null;
+    })
+    .filter((heading): heading is HTMLElement => heading !== null);
+
+  if (mainContent && headings.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleHeadings = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              a.boundingClientRect.top - b.boundingClientRect.top
+          );
+
+        if (visibleHeadings.length > 0) {
+          const activeId = visibleHeadings[0].target.id;
+
+          tocLinks.forEach((link) => {
+            link.classList.toggle(
+              "active",
+              link.dataset.target === activeId
+            );
+          });
+        }
+      },
+      {
+        root: mainContent,
+        rootMargin: "-15% 0px -75% 0px",
+        threshold: 0,
+      }
+    );
+
+    headings.forEach((heading) => observer.observe(heading));
+
+    tocLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        tocLinks.forEach((item) => item.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+  }
+</script>

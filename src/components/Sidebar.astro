@@ -1,0 +1,74 @@
+---
+import { SITE } from "../config/site";
+import { CATEGORIES } from "../config/categories";
+
+const pathname = Astro.url.pathname;
+
+const isHome = pathname === "/";
+const isPosts = pathname === "/posts/" || /^\/posts\/\d+\/?$/.test(pathname);
+const isAbout = pathname.startsWith("/about");
+---
+
+<aside class="sidebar">
+  <div class="brand">
+    <a href="/" class="brand-name">{SITE.name.toUpperCase()}.</a>
+    <p class="brand-description">{SITE.description}</p>
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <a
+      href="/"
+      class:list={["nav-link", { active: isHome }]}
+      aria-current={isHome ? "page" : undefined}
+    >
+      <span class="nav-symbol">⌂</span>
+      <span>Home</span>
+    </a>
+
+    <a
+      href="/posts/"
+      class:list={["nav-link", { active: isPosts }]}
+      aria-current={isPosts ? "page" : undefined}
+    >
+      <span class="nav-symbol">▤</span>
+      <span>Posts</span>
+    </a>
+
+    <a
+      href="/about/"
+      class:list={["nav-link", { active: isAbout }]}
+      aria-current={isAbout ? "page" : undefined}
+    >
+      <span class="nav-symbol">ⓘ</span>
+      <span>About</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-divider"></div>
+
+  <section class="category-section">
+    <h2 class="section-label">CATEGORIES</h2>
+
+    <nav class="category-nav" aria-label="Categories">
+      {CATEGORIES.map((category) => {
+        const isActive = pathname.startsWith(`/categories/${category.slug}`);
+
+        return (
+          <a
+            href={`/categories/${category.slug}/`}
+            class:list={["category-link", { active: isActive }]}
+            aria-current={isActive ? "page" : undefined}
+          >
+            {category.name}
+          </a>
+        );
+      })}
+    </nav>
+  </section>
+
+  <div class="sidebar-footer">
+    <p>© 2026 {SITE.name.toUpperCase()}</p>
+  </div>
+</aside>

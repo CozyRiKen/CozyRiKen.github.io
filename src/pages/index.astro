@@ -1,0 +1,129 @@
+---
+
+/*==================
+|       Home       |
+==================*/
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { marked } from "marked";
+import { CATEGORIES } from "../config/categories";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const latestPost = posts[0];
+
+const latestPostCategory = latestPost
+  ? latestPost.id.split("/")[0]
+  : "";
+
+const latestPostSlug = latestPost
+  ? latestPost.id.split("/").pop() ?? latestPost.id
+  : "";
+
+// Markdown 본문에서 첫 8 문단까지 추출
+function createPreview(markdown: string) {
+  const tokens = marked.lexer(markdown);
+
+  let paragraphCount = 0;
+  let previewEnd = tokens.length;
+
+  for (let i = 0; i < tokens.length; i++) {
+    if (tokens[i].type === "paragraph") {
+      paragraphCount++;
+
+      if (paragraphCount === 8) {
+        previewEnd = i + 1;
+        break;
+      }
+    }
+  }
+
+  const previewTokens = Object.assign(
+    tokens.slice(0, previewEnd),
+    { links: tokens.links }
+  );
+
+  return marked.parser(previewTokens);
+}
+
+const latestPostPreview = latestPost
+  ? createPreview(latestPost.body ?? "")
+  : "";
+---
+
+<BaseLayout title="Home">
+  <div class="home-page">
+    <section class="latest-section">
+      <div class="section-heading">
+        <h2>LATEST TRACE</h2>
+        <span>RECENTLY WRITTEN</span>
+      </div>
+
+      {latestPost ? (
+        <article class="latest-post">
+          <div class="post-meta">
+            <span>
+              {latestPost.data.date.toISOString().slice(0, 10).replaceAll("-", ".")}
+            </span>
+            <span>{latestPostCategory}</span>
+          </div>
+
+          <h2>
+            <a href={`/posts/${latestPostSlug}/`}>
+              {latestPost.data.title}
+            </a>
+          </h2>
+
+          <p class="post-description">
+            {latestPost.data.description}
+          </p>
+
+          <div
+            class="latest-post-preview"
+            set:html={latestPostPreview}
+          />
+
+          <a class="read-more" href={`/posts/${latestPostSlug}/`}>
+            Read Full Post →
+          </a>
+        </article>
+      ) : (
+        <p class="empty-message">아직 작성된 게시물이 없습니다.</p>
+      )}
+    </section>
+
+    <section class="explore-section">
+      <div class="section-heading">
+        <h2>EXPLORE</h2>
+        <span>ARCHIVE</span>
+      </div>
+
+      <div class="category-list">
+        {CATEGORIES.map((category) => {
+          const count = posts.filter(
+            (post) =>
+              post.id.split("/")[0].toLowerCase() === category.slug
+          ).length;
+
+          return (
+            <a
+              class="category-item"
+              href={`/categories/${category.slug}/`}
+            >
+              <span>{category.name}</span>
+              <span>{String(count).padStart(2, "0")} TRACES →</span>
+            </a>
+          );
+        })}
+      </div>
+
+      <a class="all-posts-link" href="/posts/">
+        View All Posts →
+      </a>
+    </section>
+
+  </div>
+</BaseLayout>

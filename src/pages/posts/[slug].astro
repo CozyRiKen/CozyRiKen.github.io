@@ -1,0 +1,91 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+
+  return posts.map((post) => {
+    const slug = post.id.split("/").pop() ?? post.id;
+
+    return {
+      params: { slug },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const allPosts = (await getCollection("posts")).sort(
+  (a, b) => a.data.date.getTime() - b.data.date.getTime()
+);
+
+const currentIndex = allPosts.findIndex(
+  (item) => item.id === post.id
+);
+
+const previousPost = allPosts[currentIndex - 1];
+const nextPost = allPosts[currentIndex + 1];
+---
+
+<BaseLayout title={post.data.title}>
+  <article class="post-page">
+    <div class="breadcrumb">
+      HOME / POSTS / {(post.id.split("/").pop() ?? post.id).toUpperCase()}
+    </div>
+
+    <header class="post-header">
+      <div class="post-meta">
+        <span>{post.data.date.toISOString().slice(0, 10).replaceAll("-", ".")}</span>
+        <span>{post.id.split("/")[0]}</span>
+      </div>
+
+      <h1>{post.data.title}</h1>
+
+      <p>{post.data.description}</p>
+    </header>
+
+    <div
+      class:list={[
+        "post-content-layout",
+        { "has-toc": post.data.toc },
+      ]}
+    >
+      <div class="post-content">
+        <Content />
+      </div>
+
+      {post.data.toc && (
+        <TableOfContents headings={headings} />
+      )}
+    </div>
+
+    <nav class="post-navigation">
+      <div class="post-navigation-item">
+        {previousPost && (
+          <a href={`/posts/${previousPost.id.split("/").pop()}/`}>
+            <span>← Previous Post</span>
+            <strong>{previousPost.data.title}</strong>
+          </a>
+        )}
+      </div>
+
+      <div class="post-navigation-item next">
+        {nextPost && (
+          <a href={`/posts/${nextPost.id.split("/").pop()}/`}>
+            <span>Next Post →</span>
+            <strong>{nextPost.data.title}</strong>
+          </a>
+        )}
+      </div>
+    </nav>
+
+    <a class="back-link" href="/posts/">
+      ← Back to Posts
+    </a>
+  </article>
+</BaseLayout>
